@@ -1,0 +1,324 @@
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" rel="stylesheet">
+
+<style>
+:root {
+  --bg-main: #020617;      
+  --bg-panel: #0b1120;     
+  --bg-card: #111827;      
+  --border-card: #1f2937;
+  --accent: #e50914;       
+  --accent-hover: #f3121d;
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --radius-lg: 14px;
+}
+
+/* Grundlayout */
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+[data-testid="stAppViewContainer"] {
+  background-color: var(--bg-main); 
+  color: var(--text-main);
+}
+
+[data-testid="stSidebar"] {
+  background-color: #020617;
+}
+
+h1, h2, h3 {
+  color: white;
+  font-weight: 700;
+}
+
+.hero-container {
+  position: relative;
+  width: 100%;
+  min-height: 500px; 
+  border-radius: 16px;
+  overflow: hidden; 
+  margin-bottom: 30px;
+  border: 1px solid #1f2937;
+  background-color: #000; 
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.35; 
+}
+
+/* Text + Video detail */
+.hero-content {
+  position: relative;
+  z-index: 1; 
+  padding: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-text-col {
+  flex: 1;
+  min-width: 300px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+.hero-meta {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: #e5e7eb;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #d1d5db;
+  margin-bottom: 20px;
+  max-width: 600px;
+  text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+}
+
+/* Video */
+.hero-video-col {
+  flex: 1;
+  min-width: 300px;
+  max-width: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  padding-bottom: 56.25%; 
+  background: #000;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Tags */
+.hero-tags { margin-bottom: 20px; }
+
+.hero-tag {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-right: 6px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Label */
+[data-testid="stWidgetLabel"] > div > p,
+.stTextInput label {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.stTextInput > div {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.stTextInput > div > div {
+  background-color: #ffffff;
+  border-radius: 6px !important;
+  border: 1px solid #64748b;
+  overflow: hidden;
+}
+
+/* Innerer Input */
+.stTextInput > div > div > input {
+  background-color: transparent;
+  color: #000000;
+  border: none;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 8px 12px;
+}
+
+.stTextInput > div > div > input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform .2s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border: 1px solid var(--border-card);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+}
+
+.card .t {
+  padding: 8px 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rating */
+.rating-text { font-size: 0.8rem; color: #aaa; margin-left: 10px; }
+.rating-stars i { color: gold; font-size: 14px; }
+
+.pagination {
+  display: flex; 
+  justify-content: center; 
+  gap: 5px; 
+  margin-top: 20px;
+}
+
+.page-btn {
+  background: var(--accent); 
+  color: white !important; 
+  padding: 8px 14px; 
+  border-radius: 99px; 
+  text-decoration: none;
+}
+
+.stButton > button {
+  border-radius: 99px; 
+  background: var(--accent); 
+  border: none; 
+  color: white;
+}
+
+/* Tooltips */
+[data-testid="stTooltipIcon"] { 
+  color: white !important; 
+  opacity: 1 !important; 
+}
+
+[data-testid="stTooltipIcon"] svg { 
+  filter: brightness(0) invert(1) !important; 
+}
+
+[data-testid="block-container"] {
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  padding-left: 3rem !important;
+  padding-right: 3rem !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  [data-testid="block-container"] { 
+    padding-left: 1rem !important; 
+    padding-right: 1rem !important; 
+  }
+  .hero-content { 
+    padding: 20px; 
+    gap: 20px; 
+  }
+  .hero-title { 
+    font-size: 2rem; 
+  }
+}
+/*Cover */
+.video-wrapper.fallback-image {
+    padding-bottom: 0 !important;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-wrapper.fallback-image img {
+    width: auto;
+    height: 380px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.poster-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 320px;
+  max-height: 480px;
+  margin: 0 auto;
+}
+
+.poster-wrapper img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.poster-fallback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.poster-fallback img {
+  width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+</style>
